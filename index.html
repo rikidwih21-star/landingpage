@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV. MultiTech - Company Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy2: #1b2d45;
+    --blue: #1a4a8a;
+    --accent: #f5c842;
+    --light: #f0f4f8;
+    --white: #ffffff;
+    --gray: #b0bec5;
+    --text: #263238;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 1px solid rgba(245,200,66,0.2);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .nav-logo .dot {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 900;
+    color: var(--navy);
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+ #hero {
+  min-height: 100vh;
+  background:
+   
+    url("../img/1.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 100px 5% 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7); /* SEMAKIN BESAR → semakin samar */
+  z-index: 1;
+}
+
+#hero > * {
+  position: relative;
+  z-index: 2;
+}
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 600px;
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,200,66,0.15);
+    border: 1px solid rgba(245,200,66,0.4);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .hero-content h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .hero-content h1 span { color: var(--accent); }
+
+  .hero-content p {
+    color: var(--gray);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245,200,66,0.4);
+  }
+
+  .hero-img {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%;
+    object-fit: cover;
+    opacity: 0.25;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--navy);
+    padding: 80px 5%;
+    display: flex; align-items: center; gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .about-img {
+    flex: 1; min-width: 260px; max-width: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid rgba(245,200,66,0.3);
+    animation: fadeInLeft 0.8s ease both;
+  }
+
+  .about-img img {
+    width: 100%; display: block;
+    filter: grayscale(20%);
+  }
+
+  .about-text {
+    flex: 2; min-width: 280px;
+    animation: fadeInRight 0.8s ease both;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    position: relative;
+    padding-bottom: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 40px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .about-text p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-secondary:hover { opacity: 0.85; }
+
+  /* SECTION GENERIC */
+  section {
+    padding: 80px 5%;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: #607d8b;
+    font-size: 0.9rem;
+    margin-bottom: 48px;
+  }
+
+  .underline-accent {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 8px auto 48px;
+  }
+
+  /* PRODUK */
+  #produk {
+    background: var(--white);
+  }
+
+  .produk-sub-title {
+    text-align: center;
+    font-size: 1rem; font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 28px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 32px 20px 24px;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid #e0e7ef;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(13,27,42,0.12);
+  }
+
+  .card-icon {
+    width: 64px; height: 64px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 1.6rem;
+    color: var(--white);
+  }
+
+  .card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 0.82rem;
+    color: #607d8b;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .btn-card {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+
+  .btn-card:hover { background: var(--blue); }
+
+  /* JASA */
+  #jasa { background: var(--light); }
+
+  .jasa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .jasa-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 20px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    gap: 12px;
+    border: 1px solid #e0e7ef;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .jasa-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(13,27,42,0.1);
+  }
+
+  .jasa-icon {
+    width: 60px; height: 60px;
+    background: var(--navy);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+  }
+
+  .jasa-card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy);
+  }
+
+  .jasa-card p {
+    font-size: 0.82rem;
+    color: #607d8b;
+    line-height: 1.6;
+  }
+
+  /* MITRA */
+  #mitra { background: var(--white); }
+
+  .mitra-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 16px;
+  }
+
+  .mitra-logo {
+    background: var(--light);
+    border-radius: 10px;
+    padding: 18px 32px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    border: 1px solid #e0e7ef;
+    transition: box-shadow 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .mitra-logo:hover {
+    box-shadow: 0 6px 20px rgba(13,27,42,0.1);
+  }
+
+  .mitra-logo.lintasarta { color: #0072bb; }
+  .mitra-logo.bakti { color: #e63946; }
+  .mitra-logo.indosat { color: #e63946; }
+  .mitra-logo.univ { color: #2e7d32; }
+
+  /* GALERI */
+  #galeri { background: var(--light); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--navy2);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    color: var(--gray);
+    position: relative;
+    transition: transform 0.25s;
+  }
+
+  .gallery-item:hover { transform: scale(1.03); }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* LOKASI */
+  #lokasi { background: var(--white); }
+
+  .map-container {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #e0e7ef;
+    height: 360px;
+    background: var(--light);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray);
+    font-size: 1.1rem;
+  }
+
+  .map-container iframe {
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: var(--gray);
+    text-align: center;
+    padding: 32px 5%;
+    font-size: 0.88rem;
+    border-top: 1px solid rgba(245,200,66,0.15);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    #about { flex-direction: column; }
+    .about-img { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot">A</div>
+    ADITECH.id
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#about">Perusahaan</a></li>
+    <li><a href="#jasa">Servis</a></li>
+    <li><a href="#galeri">Proyek</a></li>
+    <li><a href="#lokasi">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">ADITECH.id</div>
+    <h1>Company<br><span>Profile</span></h1>
+    <p>Perusahaan yang bergerak di bidang Barang dan Jasa Konstruksi Telekomunikasi. Dedikasi tinggi terhadap perkembangan teknologi digital.</p>
+    <a href="#jasa" class="btn-primary">Pekerjaan Kami</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img">
+    <img src="img/tim.jpg" alt="Tim TARADIVIAKSA">
+  </div>
+  <div class="about-text">
+    <h2 class="section-label">Tentang Kami</h2>
+    <p>aditech.id adalah perusahaan yang bergerak di bidang Barang dan Jasa Konstruksi Telekomunikasi. Didirikan pada tanggal 26 Desember 2019. Berdedikasi tinggi terhadap perkembangan teknologi digital yang memberikan solusi pembangunan infrastruktur dan maintenance jaringan komunikasi.</p>
+    <a href="#jasa" class="btn-secondary">Selengkapnya</a>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <h2 class="section-title">Produk &amp; Servis</h2>
+  <div class="underline-accent"></div>
+  <p class="produk-sub-title">Pengadaan / Perdagangan Barang</p>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Perdagangan Komputer</h3>
+      <p>Perdagangan Yang Meliputi: Laptop, PC, Printer, CCTV</p>
+      <a href="#" class="btn-card">Selengkapnya</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>Perdagangan Alat Komunikasi</h3>
+      <p>Perdagangan Yang Meliputi: Handphone, HT, Datacom</p>
+      <a href="#" class="btn-card">Selengkapnya</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">📷</div>
+      <h3>Perdagangan Alat Fotografi</h3>
+      <p>Perdagangan Yang Meliputi: Kamera, Proyektor, Drone</p>
+      <a href="#" class="btn-card">Selengkapnya</a>
+    </div>
+  </div>
+</section>
+
+<!-- JASA -->
+<section id="jasa">
+  <h2 class="section-title">Pelayanan Jasa &amp; Konstruksi</h2>
+  <div class="underline-accent"></div>
+  <div class="jasa-grid">
+    <div class="jasa-card">
+      <div class="jasa-icon">📡</div>
+      <h3>Instalasi Telekomunikasi</h3>
+      <p>Pemasangan, Pemeliharaan Dan Perbaikan</p>
+    </div>
+    <div class="jasa-card">
+      <div class="jasa-icon">🗼</div>
+      <h3>Konstruksi Sentral</h3>
+      <p>Pemasangan: Tower Triangle, Infrastruktur Kabel Fiber Optik</p>
+    </div>
+    <div class="jasa-card">
+      <div class="jasa-icon">⚡</div>
+      <h3>Instalasi Listrik</h3>
+      <p>Pemasangan, Pemeliharaan Listrik Tegangan Rendah</p>
+    </div>
+    <div class="jasa-card">
+      <div class="jasa-icon">🔌</div>
+      <h3>Instalasi Elektronika</h3>
+      <p>Pemasangan: Sistem Alarm, Speaker, CCTV</p>
+    </div>
+  </div>
+</section>
+
+<!-- MITRA -->
+<section id="mitra">
+  <h2 class="section-title">Mitra Kami</h2>
+  <div class="underline-accent"></div>
+  <div class="mitra-logos">
+    <div class="mitra-logo lintasarta">lintasarta</div>
+    <div class="mitra-logo bakti">BAKTI</div>
+    <div class="mitra-logo indosat">indosat ooredoo</div>
+    <div class="mitra-logo univ">🎓 Universitas</div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <h2 class="section-title">Galeri</h2>
+  <div class="underline-accent"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="Proyek 1">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1504270997636-07ddfbd48945?w=400&h=300&fit=crop" alt="Proyek 2">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=300&fit=crop" alt="Proyek 3">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&h=300&fit=crop" alt="Proyek 4">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=300&fit=crop" alt="Proyek 5">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&h=300&fit=crop" alt="Proyek 6">
+    </div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section id="lokasi">
+  <h2 class="section-title">Lokasi Kami</h2>
+  <div class="underline-accent"></div>
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.0!2d111.52!3d-7.62!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMzcnMTIuMCJTIDExMcKwMzEnMTIuMCJF!5e0!3m2!1sid!2sid!4v1234567890"
+      allowfullscreen="" loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>aditech.id</span>. All Rights Reserved.</p>
+  <p style="margin-top:8px; font-size:0.8rem;">Perusahaan Teknologi Telekomunikasi &amp; Konstruksi</p>
+</footer>
+
+</body>
+</html>
